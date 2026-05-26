@@ -1,0 +1,28 @@
+[Unit]
+Description=FACTORIO
+After=network-online.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/opt/factorio
+# ExecStart=/opt/factorio/bin/x64/factorio --start-server /opt/factorio/saves/SA.zip --config /opt/factorio/config/config.ini --no-log-rotation --mod-directory /opt/factorio/mods --bind 0.0.0.0:34197 --server-settings /opt/factorio/config/server-settings.json --server-adminlist /opt/factorio/config/server-adminlist.json --rcon-port 27015 --rcon-password
+ExecStart=/opt/factorio/bin/x64/factorio --start-server-load-scenario tb.2025-05-12 --config /opt/factorio/config/config.ini --no-log-rotation --mod-directory /opt/factorio/mods --bind 0.0.0.0:34197 --server-settings /opt/factorio/config/server-settings.json --server-adminlist /opt/factorio/config/server-adminlist.json --rcon-port 27015 --rcon-password
+ExecStartPost=/bin/sh -c "/usr/bin/espeak-ng 'FACTORIO SERVICE STARTED'"
+ExecStopPost=/bin/sh -c "/usr/bin/espeak-ng 'FACTORIO SERVICE STOPPED'"
+Restart=no
+
+# ExecStop=/usr/bin/env fuser --kill 34197/tcp
+# ExecStop=/usr/bin/env fuser --kill 27015/tcp
+# StandardInput=null
+# StandardOutput=null
+# StandardError=null
+# Restart=on-failure
+# RestartSec=60
+
+[Install]
+WantedBy=default.target
+
+# cp ./FACTORIO.systemd.service /etc/systemd/system/FACTORIO.systemd.service; systemctl daemon-reload; systemctl enable FACTORIO.systemd.service; systemctl start FACTORIO.systemd.service; systemctl status FACTORIO.systemd.service
+# systemctl disable FACTORIO.systemd.service; systemctl stop FACTORIO.systemd.service; systemctl daemon-reload; rm /etc/systemd/system/FACTORIO.systemd.service
